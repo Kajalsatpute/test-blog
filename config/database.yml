@@ -1,0 +1,8 @@
+development:
+  adapter: postgresql
+  encoding: unicode
+  database: test_blog_development
+  pool: 5
+  username: postgres
+  password: postgres123
+  host: localhost

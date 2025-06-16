@@ -1,0 +1,29 @@
+<!DCOTYPE html>
+<html>
+  <head>
+    <title>Example</title>
+  </head>
+  <body>
+    <h1>Doctor's page showing patient</h1>
+    <p>This is all the information available for "@d1":<p>
+    <%= @d1.inspect %><hr>
+
+    <p>This is all the information available for patient in the first position(in the collection):<p>
+    <%= @d1.patients[0].inspect %>
+    <hr />
+
+    <!-- Doctor 1's name and patients -->
+    <h2>Doctor Name: <%= @d1.name %></h2>
+    <h3>Doctor <%= @d1.name %>'s patients:</h3>
+
+    <%= @d1.patients[0].name %><br />
+    <%= @d1.patients[1].name %><br />
+    <br />
+    <hr>
+
+    <!-- Doctor 2's name and patients -->
+    <h2>Doctor Name: <%= @d2.name %></h2>
+    <h3>Doctor <%= @d2.name %>'s patients:</h3>
+    <%= @d2.patients[0].name %><br />
+  </body>
+</html>
