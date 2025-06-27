@@ -1,9 +1,14 @@
 class ArticlesController < ApplicationController
-  http_basic_authenticate_with name: 'hello', password: 'hello', except: [:index, :show]
+  # http_basic_authenticate_with name: 'hello', password: 'hello', except: [:index, :show]
   before_action :find_article, only: [:show, :edit, :update, :destroy]
 
   def index
     @articles = Article.all
+
+    respond_to do |format|
+      format.html
+      format.xlsx
+    end
   end
 
   def show
