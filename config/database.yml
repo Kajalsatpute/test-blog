@@ -1,8 +1,7 @@
 development:
-  adapter: postgresql
-  encoding: unicode
+  adapter: mysql2
+  encoding: utf8mb4
   database: test_blog_development
-  pool: 5
-  username: postgres
-  password: postgres123
+  username: root
+  password: root@123
   host: localhost

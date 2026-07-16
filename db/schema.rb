@@ -11,10 +11,7 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[7.2].define(version: 2025_06_27_134656) do
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
-
-  create_table "active_admin_comments", force: :cascade do |t|
+  create_table "active_admin_comments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "namespace"
     t.text "body"
     t.string "resource_type"
@@ -28,7 +25,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_27_134656) do
     t.index ["resource_type", "resource_id"], name: "index_active_admin_comments_on_resource"
   end
 
-  create_table "appointments", force: :cascade do |t|
+  create_table "appointments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "appointment_date"
     t.bigint "doctor_id"
     t.bigint "patient_id"
@@ -38,15 +35,15 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_27_134656) do
     t.index ["patient_id"], name: "index_appointments_on_patient_id"
   end
 
-  create_table "articles", force: :cascade do |t|
+  create_table "articles", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "title"
     t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.json "settings", default: {}
+    t.json "settings"
   end
 
-  create_table "comments", force: :cascade do |t|
+  create_table "comments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "commenter"
     t.text "body"
     t.bigint "article_id", null: false
@@ -55,13 +52,13 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_27_134656) do
     t.index ["article_id"], name: "index_comments_on_article_id"
   end
 
-  create_table "courses", force: :cascade do |t|
+  create_table "courses", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
-  create_table "courses_students", id: false, force: :cascade do |t|
+  create_table "courses_students", id: false, charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "course_id"
     t.bigint "student_id"
     t.index ["course_id", "student_id"], name: "index_courses_students_on_course_id_and_student_id"
@@ -70,26 +67,26 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_27_134656) do
     t.index ["student_id"], name: "index_courses_students_on_student_id"
   end
 
-  create_table "doctors", force: :cascade do |t|
+  create_table "doctors", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name"
     t.string "email"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
-  create_table "events", force: :cascade do |t|
+  create_table "events", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "title"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
-  create_table "forums", force: :cascade do |t|
+  create_table "forums", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "title"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
-  create_table "patients", force: :cascade do |t|
+  create_table "patients", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name"
     t.string "email"
     t.integer "age"
@@ -97,7 +94,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_27_134656) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "poly_comments", force: :cascade do |t|
+  create_table "poly_comments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.text "context"
     t.string "commentable_type", null: false
     t.bigint "commentable_id", null: false
@@ -106,19 +103,19 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_27_134656) do
     t.index ["commentable_type", "commentable_id"], name: "index_poly_comments_on_commentable"
   end
 
-  create_table "posts", force: :cascade do |t|
+  create_table "posts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "title"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
-  create_table "students", force: :cascade do |t|
+  create_table "students", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
-  create_table "users", force: :cascade do |t|
+  create_table "users", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name"
     t.string "email"
     t.datetime "created_at", null: false
@@ -131,7 +128,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_27_134656) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  create_table "vehicles", force: :cascade do |t|
+  create_table "vehicles", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "type"
     t.string "color"
     t.decimal "price", precision: 10, scale: 2
