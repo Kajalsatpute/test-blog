@@ -2,6 +2,6 @@ development:
   adapter: mysql2
   encoding: utf8mb4
   database: test_blog_development
-  username: root
-  password: root@123
+  username: <%= Rails.application.credentials.dig(:database, :username) %>
+  password: <%= Rails.application.credentials.dig(:database, :password) %>
   host: localhost
